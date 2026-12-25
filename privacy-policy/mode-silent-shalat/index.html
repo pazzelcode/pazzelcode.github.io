@@ -6,10 +6,39 @@
   <meta name="theme-color" content="#101116">
   <meta name="description" content="Kebijakan Privasi aplikasi Mode Silent Shalat oleh PAZZELCODE.">
   <title>Privacy Policy — Mode Silent Shalat | PAZZELCODE</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const key = "pazzelcode-theme";
+      const meta = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(value) {
+        const theme = value === "light" ? "light" : "dark";
+        root.dataset.theme = theme;
+        if (meta) {
+          meta.setAttribute("content", theme === "light" ? "#F3F7FA" : "#101116");
+        }
+      }
+
+      let savedTheme = "dark";
+      try {
+        savedTheme = localStorage.getItem(key) || "dark";
+      } catch (_) {}
+
+      applyTheme(savedTheme);
+
+      window.addEventListener("storage", (event) => {
+        if (event.key === key) {
+          applyTheme(event.newValue);
+        }
+      });
+    })();
+  </script>
   <style>
     :root {
       color-scheme: dark;
       --bg: #101116;
+      --page-bg: #101116;
       --surface: #181a22;
       --text: #f5f5f7;
       --muted: #a5a8b3;
@@ -17,13 +46,28 @@
       --pink: #f2a6c7;
       --cyan: #67dff2;
       --yellow: #ffe082;
+      --line: #30323b;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F3F7FA;
+      --page-bg: linear-gradient(180deg, #F9F9F9 0%, #F3F7FA 50%, #ECF0F3 100%);
+      --surface: rgba(255,255,255,.86);
+      --text: #252832;
+      --muted: #515966;
+      --silver: #606B78;
+      --pink: #B94E7E;
+      --cyan: #087F95;
+      --yellow: #8A6500;
+      --line: rgba(37,40,50,.14);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--bg);
+      background: var(--page-bg);
       color: var(--text);
       font: 16px/1.8 system-ui, sans-serif;
+      transition: background .3s ease, color .3s ease;
     }
     a { color: var(--cyan); }
     .container {
@@ -31,17 +75,41 @@
       margin: auto;
     }
     header {
-      padding: 25px 0;
-      border-bottom: 1px solid #30323b;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       color: var(--text);
       text-decoration: none;
-      font-weight: 800;
-      letter-spacing: 2px;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      white-space: nowrap;
+    }
+    .brand-logo {
+      display: block;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      object-fit: contain;
     }
     .brand span { color: var(--pink); }
-    main { padding: 55px 0 75px; }
+    main { padding: 25px 0 75px; }
+
+    @media (max-width: 480px) {
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+      }
+      .brand {
+        gap: 7px;
+        font-size: 1rem;
+      }
+    }
     .eyebrow {
       color: var(--cyan);
       font-size: .8rem;
@@ -58,13 +126,13 @@
     }
     .panel {
       background: var(--surface);
-      border: 1px solid #30323b;
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 22px;
       margin: 25px 0;
     }
     footer {
-      border-top: 1px solid #30323b;
+      border-top: 1px solid var(--line);
       padding: 25px 0;
       color: var(--muted);
       font-size: .9rem;
@@ -74,7 +142,17 @@
 <body>
   <header>
     <div class="container">
-      <a class="brand" href="/">PAZZEL<span>CODE</span></a>
+      <a class="brand" href="/" aria-label="PAZZELCODE">
+        <img
+          class="brand-logo"
+          src="../../assets/images/pazzelcode-logo.png"
+          alt=""
+          width="46"
+          height="46"
+          decoding="async"
+        >
+        <span>PAZZEL<span>CODE</span></span>
+      </a>
     </div>
   </header>
 
