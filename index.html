@@ -159,6 +159,63 @@
     .color-line i:nth-child(4) { background: var(--yellow); }
     .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .project { min-height: 230px; display: flex; flex-direction: column; }
+    /* FULL-WIDTH PAZZELCODE BRAND BANNER */
+    .brand-banner {
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      line-height: 0;
+    }
+    .brand-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* ANDROID PROJECT CARD */
+    .project-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin: 18px 0;
+    }
+    .project-icon {
+      width: 92px;
+      height: 92px;
+      flex: 0 0 92px;
+      object-fit: contain;
+      padding: 4px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    }
+    .project-info {
+      min-width: 0;
+    }
+    .project-platform {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: rgba(103,223,242,.10);
+      color: var(--cyan);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .project-info h3 {
+      font-size: 1.3rem;
+      margin: 9px 0 6px;
+    }
+    .project-info p {
+      margin: 0;
+    }
+
     .project-tag {
       color: var(--yellow);
       font-size: .72rem;
@@ -190,6 +247,13 @@
       .nav-inner { min-height: 64px; }
       .nav-links { gap: 13px; font-size: .78rem; }
       .hero { min-height: 540px; padding: 75px 0; }
+      .project-feature { gap: 13px; }
+      .project-icon {
+        width: 76px;
+        height: 76px;
+        flex-basis: 76px;
+        border-radius: 16px;
+      }
       .about-grid, .project-grid, .values-grid { grid-template-columns: 1fr; }
       section { padding: 62px 0; }
     }
@@ -212,6 +276,18 @@
       </nav>
     </div>
   </header>
+
+  <!-- PAZZELCODE FULL-WIDTH BRAND BANNER -->
+  <div class="brand-banner">
+    <img
+      src="assets/images/pazzelcode-banner.webp"
+      alt="PAZZELCODE — Build Ideas. Create Impact."
+      width="2048"
+      height="1152"
+      fetchpriority="high"
+      decoding="async"
+    >
+  </div>
 
   <main>
     <section class="hero">
@@ -260,9 +336,26 @@
         </div>
         <div class="project-grid">
           <article class="project">
-            <div class="project-tag">Android Application</div>
-            <h3>Mode Silent Shalat</h3>
-            <p>Aplikasi Android yang membantu mengatur mode senyap secara otomatis berdasarkan jadwal shalat yang dipilih pengguna.</p>
+            <div class="project-tag">Featured Android Project</div>
+
+            <div class="project-feature">
+              <img
+                class="project-icon"
+                src="assets/images/mode-silent-shalat-icon.png"
+                alt="Ikon aplikasi Mode Silent Shalat"
+                width="1280"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+              >
+
+              <div class="project-info">
+                <span class="project-platform">ANDROID APPLICATION</span>
+                <h3>Mode Silent Shalat</h3>
+                <p>Aplikasi Android yang membantu mengatur mode senyap secara otomatis berdasarkan jadwal shalat yang dipilih pengguna.</p>
+              </div>
+            </div>
+
             <a href="privacy-policy/mode-silent-shalat/">Privacy Policy ↗</a>
           </article>
           <article class="project">
