@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="Kebijakan Privasi aplikasi Dzikir & Doa oleh PAZZELCODE.">
+  <title>Privacy Policy — Dzikir &amp; Doa | PAZZELCODE</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const key = "pazzelcode-theme";
+      const meta = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(value) {
+        const theme = value === "light" ? "light" : "dark";
+        root.dataset.theme = theme;
+        if (meta) {
+          meta.setAttribute("content", theme === "light" ? "#F3F7FA" : "#101116");
+        }
+      }
+
+      let savedTheme = "dark";
+      try {
+        savedTheme = localStorage.getItem(key) || "dark";
+      } catch (_) {}
+
+      applyTheme(savedTheme);
+
+      window.addEventListener("storage", (event) => {
+        if (event.key === key) {
+          applyTheme(event.newValue);
+        }
+      });
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101116;
+      --page-bg: #101116;
+      --surface: #181a22;
+      --text: #f5f5f7;
+      --muted: #a5a8b3;
+      --silver: #c0c3ca;
+      --pink: #f2a6c7;
+      --cyan: #67dff2;
+      --yellow: #ffe082;
+      --line: #30323b;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F3F7FA;
+      --page-bg: linear-gradient(180deg, #F9F9F9 0%, #F3F7FA 50%, #ECF0F3 100%);
+      --surface: rgba(255,255,255,.86);
+      --text: #252832;
+      --muted: #515966;
+      --silver: #606B78;
+      --pink: #B94E7E;
+      --cyan: #087F95;
+      --yellow: #8A6500;
+      --line: rgba(37,40,50,.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font: 16px/1.8 system-ui, sans-serif;
+      transition: background .3s ease, color .3s ease;
+    }
+    a { color: var(--cyan); }
+    .container {
+      width: min(820px, calc(100% - 36px));
+      margin: auto;
+    }
+    header {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      white-space: nowrap;
+    }
+    .brand-logo {
+      display: block;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      object-fit: contain;
+    }
+    .brand span { color: var(--pink); }
+    main { padding: 25px 0 75px; }
+
+    @media (max-width: 480px) {
+      .brand-logo {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+      }
+      .brand {
+        gap: 7px;
+        font-size: 1rem;
+      }
+    }
+    .eyebrow {
+      color: var(--cyan);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.2; }
+    h2 { margin-top: 36px; font-size: 1.3rem; color: var(--silver); }
+    p, li { color: var(--muted); }
+    .updated {
+      color: var(--yellow);
+      font-size: .9rem;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      margin: 25px 0;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="brand" href="/" aria-label="PAZZELCODE">
+        <img
+          class="brand-logo"
+          src="../../assets/images/pazzelcode-logo.png"
+          alt=""
+          width="46"
+          height="46"
+          decoding="async"
+        >
+        <span>PAZZEL<span>CODE</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">PAZZELCODE · Android Application</div>
+    <h1>Kebijakan Privasi</h1>
+    <h2>Dzikir &amp; Doa</h2>
+    <p class="updated">Terakhir diperbarui: 28 Desember 2026</p>
+
+    <div class="panel">
+      <p>
+        PAZZELCODE menghargai privasi pengguna Dzikir &amp; Doa.
+        Kebijakan ini menjelaskan informasi yang digunakan aplikasi,
+        tujuan penggunaannya, penyimpanan data, layanan pihak ketiga,
+        serta izin Android yang diperlukan agar fitur aplikasi berjalan.
+      </p>
+    </div>
+
+    <h2>1. Akun dan Informasi Pengguna</h2>
+    <p>
+      Dzikir &amp; Doa tidak mengharuskan pengguna membuat akun atau
+      memberikan nama, alamat email, maupun profil pribadi untuk
+      menggunakan fitur utama aplikasi.
+    </p>
+    <p>
+      Aplikasi menyimpan informasi yang diperlukan untuk menjalankan
+      fitur yang dipilih pengguna, seperti pengaturan aplikasi,
+      daftar favorit, pilihan wilayah, jadwal shalat, dan pengingat.
+    </p>
+
+    <h2>2. Informasi Lokasi</h2>
+    <p>
+      Aplikasi dapat meminta izin lokasi perkiraan
+      (ACCESS_COARSE_LOCATION) ketika pengguna memilih fitur deteksi
+      lokasi otomatis untuk menentukan kota dan provinsi. Aplikasi
+      menggunakan layanan lokasi perangkat melalui Google Play Services
+      dan Geocoder Android untuk memperoleh informasi alamat wilayah.
+    </p>
+    <p>
+      Hasil deteksi yang digunakan aplikasi adalah nama kota dan provinsi.
+      Informasi wilayah tersebut dapat disimpan secara lokal agar
+      aplikasi dapat menggunakannya kembali. Pengguna juga dapat memilih
+      provinsi dan kota secara manual tanpa menggunakan deteksi lokasi
+      otomatis.
+    </p>
+    <p>
+      Izin lokasi dapat ditolak atau dicabut melalui pengaturan Android.
+      Jika izin tidak diberikan, pengguna tetap dapat memilih lokasi
+      secara manual, tetapi fitur deteksi lokasi otomatis tidak dapat
+      digunakan.
+    </p>
+
+    <h2>3. Layanan Internet dan Pihak Ketiga</h2>
+    <p>
+      Untuk menyediakan fitur tertentu, aplikasi mengakses layanan
+      pihak ketiga melalui internet:
+    </p>
+    <ul>
+      <li>
+        <strong>Aladhan API:</strong> aplikasi mengirimkan nama kota,
+        negara (Indonesia), tanggal, dan parameter perhitungan untuk
+        memperoleh jadwal shalat. Pada permintaan jadwal berdasarkan
+        kota yang diperiksa, aplikasi tidak mengirimkan koordinat GPS
+        secara langsung ke API tersebut.
+      </li>
+      <li>
+        <strong>API Wilayah Indonesia Emsifa:</strong> aplikasi mengambil
+        daftar provinsi dan kabupaten/kota. Permintaan data kabupaten/kota
+        menggunakan ID provinsi yang dipilih, bukan koordinat lokasi
+        pengguna.
+      </li>
+      <li>
+        <strong>Layanan lokasi dan Geocoder Android:</strong> digunakan
+        ketika pengguna menjalankan deteksi lokasi otomatis untuk
+        mengubah hasil lokasi perangkat menjadi informasi alamat wilayah.
+        Pemrosesan oleh layanan sistem atau penyedia layanan mengikuti
+        ketentuan privasi masing-masing penyedia.
+      </li>
+    </ul>
+    <p>
+      Ketika perangkat mengakses layanan internet, penyedia layanan
+      tersebut dapat menerima informasi teknis koneksi, seperti alamat
+      IP dan data permintaan, sesuai cara kerja serta kebijakan mereka.
+      PAZZELCODE tidak mengendalikan praktik privasi penyedia pihak ketiga.
+    </p>
+
+    <h2>4. Penyimpanan Data</h2>
+    <p>
+      Pengaturan aplikasi, pilihan lokasi, daftar favorit, dan informasi
+      yang diperlukan untuk pengingat disimpan menggunakan penyimpanan
+      lokal aplikasi Android, seperti DataStore dan SharedPreferences.
+      Data tersebut digunakan untuk mempertahankan pilihan pengguna
+      ketika aplikasi dibuka kembali.
+    </p>
+    <p>
+      Pengingat dzikir dan shalat dijadwalkan melalui mekanisme Android
+      pada perangkat. Aplikasi juga dapat menggunakan notifikasi dan
+      layanan pemutaran audio untuk fitur yang dipilih pengguna.
+    </p>
+    <p>
+      Aplikasi tidak mengoperasikan server milik PAZZELCODE untuk
+      menerima atau menyimpan data pribadi pengguna. Versi aplikasi
+      yang diaudit juga tidak menyertakan SDK iklan atau analitik yang
+      ditemukan dalam kode dan daftar dependensinya.
+    </p>
+
+    <h2>5. Izin Android</h2>
+    <ul>
+      <li>
+        <strong>Internet:</strong> mengambil jadwal shalat dan data wilayah
+        dari layanan yang digunakan aplikasi.
+      </li>
+      <li>
+        <strong>Lokasi perkiraan:</strong> membantu mendeteksi kota dan
+        provinsi ketika pengguna memilih fitur lokasi otomatis.
+      </li>
+      <li>
+        <strong>Notifikasi:</strong> menampilkan pengingat dan pemberitahuan
+        fitur aplikasi apabila diizinkan pengguna.
+      </li>
+      <li>
+        <strong>Exact Alarm:</strong> menjadwalkan pengingat pada waktu
+        yang ditentukan sesuai kemampuan dan kebijakan Android.
+      </li>
+      <li>
+        <strong>Vibrate:</strong> memberikan getaran untuk notifikasi
+        atau pengingat.
+      </li>
+      <li>
+        <strong>Foreground Service dan Media Playback:</strong> mendukung
+        pemutaran audio yang berjalan melalui layanan latar depan.
+      </li>
+      <li>
+        <strong>Receive Boot Completed:</strong> membantu aplikasi
+        menangani kembali penjadwalan pengingat setelah perangkat
+        selesai dinyalakan ulang.
+      </li>
+    </ul>
+    <p>
+      Pengguna dapat mengelola izin melalui pengaturan perangkat Android.
+      Pencabutan izin tertentu dapat membatasi fungsi terkait.
+    </p>
+
+    <h2>6. Pencadangan dan Penghapusan Data</h2>
+    <p>
+      Aplikasi mengizinkan mekanisme pencadangan Android. Karena itu,
+      sebagian data aplikasi yang memenuhi ketentuan sistem dapat ikut
+      dicadangkan atau dipindahkan, bergantung pada versi Android,
+      konfigurasi perangkat, dan pengaturan pencadangan pengguna.
+      PAZZELCODE tidak mengelola akun atau penyimpanan cadangan Android
+      milik pengguna.
+    </p>
+    <p>
+      Pengguna dapat menghapus data lokal melalui pengaturan aplikasi
+      Android atau menghapus instalasi aplikasi. Data yang telah
+      dicadangkan oleh layanan Android mungkin perlu dikelola atau
+      dihapus melalui pengaturan pencadangan akun/perangkat terkait.
+    </p>
+
+    <h2>7. Pembagian Informasi</h2>
+    <p>
+      PAZZELCODE tidak menjual atau menyewakan informasi pribadi pengguna.
+      Informasi yang diperlukan untuk fitur online dikirimkan kepada
+      layanan pihak ketiga sebagaimana dijelaskan dalam kebijakan ini.
+      Penyedia layanan tersebut dapat memproses data teknis permintaan
+      sesuai kebijakan privasi masing-masing.
+    </p>
+
+    <h2>8. Privasi Anak</h2>
+    <p>
+      Aplikasi tidak menyediakan pendaftaran akun atau fitur untuk
+      membuat profil pribadi pengguna, dan tidak dirancang untuk
+      mengumpulkan informasi pribadi anak-anak. Orang tua atau wali
+      dapat menghubungi PAZZELCODE apabila memiliki pertanyaan mengenai
+      penggunaan aplikasi.
+    </p>
+
+    <h2>9. Perubahan Kebijakan</h2>
+    <p>
+      Kebijakan ini dapat diperbarui apabila terdapat perubahan fitur,
+      izin, layanan pihak ketiga, atau praktik pengelolaan informasi
+      aplikasi. Versi terbaru akan dipublikasikan pada halaman ini
+      beserta tanggal pembaruannya.
+    </p>
+
+    <h2>10. Hubungi Kami</h2>
+    <p>
+      Jika memiliki pertanyaan, permintaan, atau masukan mengenai
+      kebijakan privasi ini, silakan hubungi PAZZELCODE melalui:
+    </p>
+    <div class="panel">
+      <strong>PAZZELCODE</strong>
+      <p>Email: <a href="mailto:pazzelcode@gmail.com">pazzelcode@gmail.com</a></p>
+      <p>Website: <a href="https://pazzelcode.github.io/">pazzelcode.github.io</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 PAZZELCODE · Dzikir &amp; Doa
+      <br>
+      <a href="/">Kembali ke website PAZZELCODE</a>
+    </div>
+  </footer>
+</body>
+</html>
