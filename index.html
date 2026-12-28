@@ -121,7 +121,11 @@
       flex: 0 0 46px;
       object-fit: contain;
     }
-    .brand span { color: var(--pink); }
+    .brand-name {
+      display: inline-flex;
+    }
+    .brand-pazzel { color: var(--pink); }
+    .brand-code { color: var(--text); }
     .nav-links { display: flex; gap: 24px; color: var(--muted); font-size: .9rem; }
     .nav-links a:hover { color: var(--pink); }
 
@@ -180,6 +184,9 @@
       display: none;
       font-size: 14px;
       line-height: 1;
+    }
+    :root[data-theme="light"] .toggle-sun {
+      color: #20232B;
     }
     :root:not([data-theme="light"]) .toggle-moon,
     :root[data-theme="light"] .toggle-sun {
@@ -460,7 +467,7 @@
           height="38"
           decoding="async"
         >
-        <span>PAZZEL<span>CODE</span></span>
+        <span class="brand-name"><span class="brand-pazzel">PAZZEL</span><span class="brand-code">CODE</span></span>
       </a>
       <nav class="nav-links" aria-label="Navigasi utama">
         <a href="#about">Tentang</a>
