@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -119,6 +120,7 @@
     }
     h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.2; }
     h2 { margin-top: 36px; font-size: 1.3rem; color: var(--silver); }
+    h3 { margin-top: 22px; font-size: 1.05rem; color: var(--silver); }
     p, li { color: var(--muted); }
     .updated {
       color: var(--yellow);
@@ -160,198 +162,401 @@
     <div class="eyebrow">PAZZELCODE · Android Application</div>
     <h1>Kebijakan Privasi</h1>
     <h2>Dzikir &amp; Doa</h2>
-    <p class="updated">Terakhir diperbarui: 29 Desember 2026</p>
+    <p class="updated">Terakhir diperbarui: 1 Januari 2027</p>
 
     <div class="panel">
       <p>
-        PAZZELCODE menghargai privasi pengguna Dzikir &amp; Doa.
+        PAZZELCODE menghargai privasi pengguna aplikasi Dzikir &amp; Doa.
         Kebijakan ini menjelaskan informasi yang digunakan aplikasi,
-        tujuan penggunaannya, penyimpanan data, layanan pihak ketiga,
-        serta izin Android yang diperlukan agar fitur aplikasi berjalan.
+        bagaimana informasi tersebut diproses, layanan pihak ketiga
+        yang digunakan, penyimpanan data, serta pilihan pengguna dalam
+        mengelola privasinya.
+      </p>
+      <p>
+        Dengan menggunakan aplikasi Dzikir &amp; Doa, pengguna memahami
+        praktik pengelolaan informasi sebagaimana dijelaskan dalam
+        kebijakan ini.
       </p>
     </div>
 
     <h2>1. Akun dan Informasi Pengguna</h2>
     <p>
-      Dzikir &amp; Doa tidak mengharuskan pengguna membuat akun atau
-      memberikan nama, alamat email, maupun profil pribadi untuk
-      menggunakan fitur utama aplikasi.
+      Dzikir &amp; Doa tidak mewajibkan pengguna membuat akun atau
+      memberikan nama, alamat email, nomor telepon, maupun profil
+      pribadi untuk menggunakan fitur utama aplikasi.
     </p>
-    <p>
-      Aplikasi menyimpan informasi yang diperlukan untuk menjalankan
-      fitur yang dipilih pengguna, seperti pengaturan aplikasi,
-      daftar favorit, pilihan wilayah, jadwal shalat, dan pengingat.
-    </p>
+    <p>Aplikasi menggunakan informasi yang diperlukan untuk menjalankan fitur yang dipilih pengguna, termasuk:</p>
+    <ul>
+      <li>Pengaturan dan preferensi aplikasi.</li>
+      <li>Pilihan lokasi atau wilayah untuk jadwal shalat.</li>
+      <li>Jadwal shalat dan pengingat.</li>
+      <li>Daftar favorit dan preferensi tampilan.</li>
+      <li>Informasi sementara yang diperlukan untuk fitur masjid terdekat.</li>
+    </ul>
 
     <h2>2. Informasi Lokasi</h2>
+    <p>Aplikasi menyediakan dua penggunaan lokasi yang berbeda.</p>
+
+    <h3>A. Deteksi lokasi otomatis untuk jadwal shalat</h3>
     <p>
-      Aplikasi dapat meminta izin lokasi perkiraan
-      (ACCESS_COARSE_LOCATION) ketika pengguna memilih fitur deteksi
-      lokasi otomatis untuk menentukan kota dan provinsi. Aplikasi
-      menggunakan layanan lokasi perangkat melalui Google Play Services
-      dan Geocoder Android untuk memperoleh informasi alamat wilayah.
+      Ketika pengguna memilih deteksi lokasi otomatis, aplikasi meminta
+      izin lokasi perkiraan atau lokasi presisi melalui Android.
     </p>
     <p>
-      Hasil deteksi yang digunakan aplikasi adalah nama kota dan provinsi.
-      Informasi wilayah tersebut dapat disimpan secara lokal agar
-      aplikasi dapat menggunakannya kembali. Pengguna juga dapat memilih
-      provinsi dan kota secara manual tanpa menggunakan deteksi lokasi
-      otomatis.
+      Aplikasi menggunakan Google Play Services Location untuk
+      memperoleh lokasi perangkat dan Geocoder Android untuk membantu
+      menerjemahkan koordinat menjadi informasi wilayah.
     </p>
+    <p>
+      Hasil yang digunakan untuk jadwal shalat adalah nama kota dan
+      provinsi. Informasi wilayah tersebut dapat disimpan secara lokal
+      agar dapat digunakan kembali.
+    </p>
+    <p>
+      Pengguna juga dapat memilih provinsi dan kota secara manual
+      tanpa menggunakan deteksi lokasi otomatis.
+    </p>
+
+    <h3>B. Masjid terdekat dan rute</h3>
+    <p>
+      Ketika pengguna menggunakan fitur masjid terdekat, aplikasi
+      memerlukan koordinat lokasi perangkat berupa latitude dan longitude.
+    </p>
+    <p>Koordinat tersebut digunakan untuk:</p>
+    <ul>
+      <li>Menentukan posisi pengguna pada peta.</li>
+      <li>Mencari masjid dalam radius yang dipilih.</li>
+      <li>Menghitung jarak antara pengguna dan masjid.</li>
+      <li>Menghitung rute dari lokasi pengguna menuju masjid yang dipilih.</li>
+    </ul>
+    <p>
+      Untuk menjalankan fungsi tersebut, koordinat lokasi dapat
+      dikirimkan kepada penyedia layanan pencarian masjid dan layanan
+      routing sebagaimana dijelaskan pada bagian 3.
+    </p>
+    <p>
+      Aplikasi menyimpan koordinat pencarian sementara dalam cache
+      memori aplikasi selama maksimal 30 menit. Cache tersebut
+      digunakan untuk mengurangi permintaan pencarian berulang dan
+      tidak disimpan sebagai riwayat lokasi permanen oleh fitur
+      pencarian masjid.
+    </p>
+
+    <h3>Pilihan pengguna</h3>
     <p>
       Izin lokasi dapat ditolak atau dicabut melalui pengaturan Android.
-      Jika izin tidak diberikan, pengguna tetap dapat memilih lokasi
-      secara manual, tetapi fitur deteksi lokasi otomatis tidak dapat
-      digunakan.
+      Jika izin tidak diberikan, deteksi lokasi otomatis dan fitur
+      masjid terdekat yang memerlukan GPS tidak dapat digunakan.
+      Pengguna tetap dapat memilih wilayah secara manual untuk
+      jadwal shalat.
+    </p>
+    <p>
+      Aplikasi tidak meminta izin lokasi latar belakang
+      (<code>ACCESS_BACKGROUND_LOCATION</code>).
     </p>
 
     <h2>3. Layanan Internet dan Pihak Ketiga</h2>
     <p>
-      Untuk menyediakan fitur tertentu, aplikasi mengakses layanan
-      pihak ketiga melalui internet:
-    </p>
-    <ul>
-      <li>
-        <strong>Aladhan API:</strong> aplikasi mengirimkan nama kota,
-        negara (Indonesia), tanggal, dan parameter perhitungan untuk
-        memperoleh jadwal shalat. Pada permintaan jadwal berdasarkan
-        kota yang diperiksa, aplikasi tidak mengirimkan koordinat GPS
-        secara langsung ke API tersebut.
-      </li>
-      <li>
-        <strong>API Wilayah Indonesia Emsifa:</strong> aplikasi mengambil
-        daftar provinsi dan kabupaten/kota. Permintaan data kabupaten/kota
-        menggunakan ID provinsi yang dipilih, bukan koordinat lokasi
-        pengguna.
-      </li>
-      <li>
-        <strong>Layanan lokasi dan Geocoder Android:</strong> digunakan
-        ketika pengguna menjalankan deteksi lokasi otomatis untuk
-        mengubah hasil lokasi perangkat menjadi informasi alamat wilayah.
-        Pemrosesan oleh layanan sistem atau penyedia layanan mengikuti
-        ketentuan privasi masing-masing penyedia.
-      </li>
-    </ul>
-    <p>
-      Ketika perangkat mengakses layanan internet, penyedia layanan
-      tersebut dapat menerima informasi teknis koneksi, seperti alamat
-      IP dan data permintaan, sesuai cara kerja serta kebijakan mereka.
-      PAZZELCODE tidak mengendalikan praktik privasi penyedia pihak ketiga.
+      Aplikasi menggunakan beberapa layanan eksternal untuk
+      menyediakan fitur tertentu.
     </p>
 
-    <h2>4. Penyimpanan Data</h2>
+    <h3>A. Aladhan API</h3>
     <p>
-      Pengaturan aplikasi, pilihan lokasi, daftar favorit, dan informasi
-      yang diperlukan untuk pengingat disimpan menggunakan penyimpanan
-      lokal aplikasi Android, seperti DataStore dan SharedPreferences.
-      Data tersebut digunakan untuk mempertahankan pilihan pengguna
-      ketika aplikasi dibuka kembali.
+      Digunakan untuk memperoleh jadwal shalat berdasarkan nama kota,
+      negara, tanggal, dan parameter perhitungan.
     </p>
     <p>
-      Pengingat dzikir dan shalat dijadwalkan melalui mekanisme Android
-      pada perangkat. Aplikasi juga dapat menggunakan notifikasi dan
-      layanan pemutaran audio untuk fitur yang dipilih pengguna.
+      Untuk permintaan jadwal berdasarkan kota, aplikasi mengirimkan
+      nama wilayah dan parameter jadwal, bukan koordinat GPS secara langsung.
+    </p>
+    <p>Layanan: <a href="https://api.aladhan.com/">https://api.aladhan.com/</a></p>
+
+    <h3>B. API Wilayah Indonesia Emsifa</h3>
+    <p>
+      Digunakan untuk memperoleh daftar provinsi dan kabupaten/kota
+      di Indonesia.
+    </p>
+    <p>
+      Permintaan data wilayah menggunakan identitas wilayah yang
+      dipilih, bukan koordinat GPS pengguna.
+    </p>
+    <p>Layanan: <a href="https://www.emsifa.com/">https://www.emsifa.com/</a></p>
+
+    <h3>C. Google Play Services Location dan Geocoder Android</h3>
+    <p>
+      Digunakan untuk memperoleh lokasi perangkat dan membantu
+      menentukan nama kota serta provinsi ketika pengguna
+      mengaktifkan deteksi lokasi otomatis.
+    </p>
+    <p>
+      Pemrosesan informasi oleh layanan sistem atau penyedia terkait
+      mengikuti ketentuan privasi masing-masing penyedia.
+    </p>
+
+    <h3>D. OpenFreeMap</h3>
+    <p>
+      Digunakan untuk menyediakan tampilan peta pada fitur masjid
+      terdekat.
+    </p>
+    <p>
+      Ketika peta dimuat, aplikasi meminta data tile peta sesuai area
+      yang ditampilkan. Permintaan tersebut dapat mengungkap area
+      geografis yang sedang ditampilkan kepada penyedia peta.
+    </p>
+    <p>
+      Kebijakan privasi:
+      <a href="https://openfreemap.org/privacy/">https://openfreemap.org/privacy/</a>
+    </p>
+
+    <h3>E. Overpass API — Private.coffee</h3>
+    <p>
+      Digunakan untuk mencari data masjid berdasarkan koordinat dan
+      radius pencarian.
+    </p>
+    <p>
+      Aplikasi mengirimkan koordinat pencarian melalui permintaan
+      internet untuk memperoleh informasi masjid dari data OpenStreetMap.
+    </p>
+    <p>
+      Penyedia menyatakan bahwa metadata teknis permintaan dapat
+      dicatat sementara hingga 48 jam. Kebijakan publik penyedia
+      belum menjelaskan secara tegas apakah isi setiap permintaan
+      POST disimpan atau dicatat.
+    </p>
+    <p>
+      Layanan:
+      <a href="https://overpass.private.coffee/api/interpreter">https://overpass.private.coffee/api/interpreter</a>
+    </p>
+    <p>
+      Informasi privasi:
+      <a href="https://overpass.private.coffee/">https://overpass.private.coffee/</a>
+    </p>
+
+    <h3>F. VK Maps — layanan cadangan Overpass</h3>
+    <p>
+      Apabila layanan pencarian utama tidak tersedia, aplikasi dapat
+      menggunakan server cadangan VK Maps untuk memperoleh data masjid.
+    </p>
+    <p>
+      Permintaan pencarian cadangan juga dapat memuat koordinat dan
+      radius pencarian.
+    </p>
+    <p>
+      Praktik penyimpanan dan masa retensi data pada penyedia cadangan
+      mengikuti kebijakan penyedia tersebut. PAZZELCODE tidak
+      mengendalikan pengelolaan server pihak ketiga.
+    </p>
+    <p>
+      Layanan:
+      <a href="https://maps.vk.com/osm/tools/overpass/api/interpreter">https://maps.vk.com/osm/tools/overpass/api/interpreter</a>
+    </p>
+
+    <h3>G. OpenStreetMap Routing / FOSSGIS</h3>
+    <p>
+      Digunakan untuk menghitung rute dari lokasi pengguna menuju
+      masjid yang dipilih.
+    </p>
+    <p>
+      Permintaan rute mencakup koordinat asal dan koordinat tujuan.
+      Permintaan tersebut dikirimkan ke server routing untuk dihitung
+      dan hasilnya ditampilkan pada peta.
+    </p>
+    <p>
+      Penyedia layanan menyatakan bahwa permintaan rute disimpan
+      dalam server log. Masa penyimpanan spesifik untuk permintaan
+      tersebut tidak dinyatakan dalam halaman informasi layanan
+      yang digunakan sebagai referensi kebijakan ini.
+    </p>
+    <p>
+      Informasi layanan dan privasi:
+      <a href="https://routing.openstreetmap.de/about.html">https://routing.openstreetmap.de/about.html</a>
+    </p>
+
+    <h3>Informasi teknis koneksi</h3>
+    <p>
+      Ketika aplikasi mengakses layanan internet, penyedia layanan
+      dapat menerima informasi teknis seperti alamat IP, waktu
+      permintaan, jenis permintaan, User-Agent, dan informasi lain
+      yang diperlukan untuk menjalankan atau mengamankan layanan.
+    </p>
+    <p>
+      Setiap penyedia memiliki kebijakan pemrosesan dan penyimpanan
+      sendiri. PAZZELCODE tidak mengendalikan praktik pengelolaan
+      data pada server pihak ketiga.
+    </p>
+
+    <h2>4. Penyimpanan dan Pengelolaan Data</h2>
+    <p>
+      Aplikasi menggunakan penyimpanan lokal Android, termasuk
+      DataStore dan SharedPreferences, untuk mempertahankan
+      pengaturan dan informasi yang diperlukan oleh fitur aplikasi.
+    </p>
+    <p>Informasi lokal dapat mencakup:</p>
+    <ul>
+      <li>Pengaturan tema dan ukuran teks.</li>
+      <li>Pilihan lokasi manual atau hasil deteksi wilayah.</li>
+      <li>Preferensi pengingat.</li>
+      <li>Informasi jadwal shalat yang diperlukan untuk penjadwalan.</li>
+      <li>Daftar favorit dan preferensi pengguna.</li>
+    </ul>
+    <p>
+      Informasi tersebut digunakan untuk mempertahankan pengaturan
+      ketika aplikasi ditutup atau dibuka kembali.
+    </p>
+    <p>
+      Koordinat pencarian masjid juga dapat berada sementara di
+      memori aplikasi untuk keperluan cache dan pemrosesan fitur.
     </p>
     <p>
       Aplikasi tidak mengoperasikan server milik PAZZELCODE untuk
-      menerima atau menyimpan data pribadi pengguna. Versi aplikasi
-      yang diaudit juga tidak menyertakan SDK iklan atau analitik yang
-      ditemukan dalam kode dan daftar dependensinya.
+      menerima atau menyimpan data pribadi pengguna. Namun,
+      permintaan yang dikirim ke layanan eksternal dapat diproses
+      atau dicatat oleh penyedia masing-masing sebagaimana
+      dijelaskan pada bagian 3.
     </p>
-
     <p>
-      Preferensi yang tersedia pada menu Pengaturan meliputi Mode Gelap,
-      pilihan ukuran teks (Kecil, Normal, Besar, dan Sangat Besar),
-      pengingat Dzikir Pagi, pengingat Dzikir Petang, pengingat Shalat,
-      serta pilihan untuk menampilkan atau menyembunyikan teks Latin
-      dan terjemahan. Pilihan tersebut digunakan untuk mengatur tampilan
-      dan fitur aplikasi sesuai preferensi pengguna, lalu disimpan
-      secara lokal agar tetap berlaku ketika aplikasi dibuka kembali.
+      Aplikasi tidak menampilkan iklan dan tidak menyediakan fitur
+      berbayar. Data lokasi tidak digunakan oleh PAZZELCODE untuk
+      membuat profil iklan atau pemasaran.
     </p>
 
     <h2>5. Izin Android</h2>
+    <p>Aplikasi menggunakan izin Android sesuai kebutuhan fitur:</p>
     <ul>
       <li>
-        <strong>Internet:</strong> mengambil jadwal shalat dan data wilayah
-        dari layanan yang digunakan aplikasi.
+        <strong>INTERNET:</strong> mengambil jadwal shalat, data
+        wilayah, peta, data masjid, dan rute.
       </li>
       <li>
-        <strong>Lokasi perkiraan:</strong> membantu mendeteksi kota dan
-        provinsi ketika pengguna memilih fitur lokasi otomatis.
+        <strong>ACCESS_COARSE_LOCATION:</strong> memperoleh lokasi
+        perkiraan perangkat.
       </li>
       <li>
-        <strong>Notifikasi:</strong> menampilkan pengingat dan pemberitahuan
-        fitur aplikasi apabila diizinkan pengguna.
+        <strong>ACCESS_FINE_LOCATION:</strong> memperoleh koordinat
+        lokasi presisi untuk fitur yang memerlukannya, termasuk
+        masjid terdekat.
       </li>
       <li>
-        <strong>Exact Alarm:</strong> menjadwalkan pengingat pada waktu
-        yang ditentukan sesuai kemampuan dan kebijakan Android.
+        <strong>POST_NOTIFICATIONS:</strong> menampilkan notifikasi
+        pengingat jika diizinkan pengguna.
       </li>
       <li>
-        <strong>Vibrate:</strong> memberikan getaran untuk notifikasi
-        atau pengingat.
+        <strong>SCHEDULE_EXACT_ALARM:</strong> mendukung penjadwalan
+        pengingat pada waktu yang ditentukan sesuai kemampuan dan
+        ketentuan Android.
       </li>
       <li>
-        <strong>Foreground Service dan Media Playback:</strong> mendukung
-        pemutaran audio yang berjalan melalui layanan latar depan.
+        <strong>VIBRATE:</strong> memberikan getaran untuk pengingat
+        atau notifikasi.
       </li>
       <li>
-        <strong>Receive Boot Completed:</strong> membantu aplikasi
-        menangani kembali penjadwalan pengingat setelah perangkat
-        selesai dinyalakan ulang.
+        <strong>FOREGROUND_SERVICE dan FOREGROUND_SERVICE_MEDIA_PLAYBACK:</strong>
+        mendukung pemutaran audio melalui layanan latar depan.
+      </li>
+      <li>
+        <strong>RECEIVE_BOOT_COMPLETED:</strong> membantu memulihkan
+        penjadwalan pengingat setelah perangkat dinyalakan kembali.
       </li>
     </ul>
     <p>
-      Pengguna dapat mengelola izin melalui pengaturan perangkat Android.
-      Pencabutan izin tertentu dapat membatasi fungsi terkait.
+      Aplikasi tidak meminta izin lokasi latar belakang.
+    </p>
+    <p>
+      Pengguna dapat mengelola izin melalui pengaturan Android.
+      Pencabutan izin tertentu dapat membatasi fungsi yang
+      bergantung pada izin tersebut.
     </p>
 
     <h2>6. Pencadangan dan Penghapusan Data</h2>
     <p>
-      Aplikasi mengizinkan mekanisme pencadangan Android. Karena itu,
-      sebagian data aplikasi yang memenuhi ketentuan sistem dapat ikut
-      dicadangkan atau dipindahkan, bergantung pada versi Android,
-      konfigurasi perangkat, dan pengaturan pencadangan pengguna.
-      PAZZELCODE tidak mengelola akun atau penyimpanan cadangan Android
-      milik pengguna.
+      Aplikasi mengizinkan mekanisme pencadangan Android.
     </p>
     <p>
-      Pengguna dapat menghapus data lokal melalui pengaturan aplikasi
-      Android atau menghapus instalasi aplikasi. Data yang telah
-      dicadangkan oleh layanan Android mungkin perlu dikelola atau
-      dihapus melalui pengaturan pencadangan akun/perangkat terkait.
+      Sebagian data aplikasi yang memenuhi ketentuan sistem dapat
+      ikut dicadangkan atau dipindahkan, bergantung pada versi
+      Android, konfigurasi perangkat, dan pengaturan pencadangan
+      pengguna.
+    </p>
+    <p>
+      PAZZELCODE tidak mengelola akun atau penyimpanan cadangan
+      Android milik pengguna.
+    </p>
+    <p>
+      Pengguna dapat menghapus data lokal melalui pengaturan
+      aplikasi Android atau menghapus instalasi aplikasi. Data
+      yang telah dicadangkan oleh layanan Android mungkin perlu
+      dikelola atau dihapus melalui pengaturan pencadangan akun
+      atau perangkat terkait.
+    </p>
+    <p>
+      Penghapusan data lokal tidak otomatis menghapus catatan
+      permintaan yang mungkin telah dibuat oleh penyedia layanan
+      eksternal. Penghapusan data pada layanan eksternal mengikuti
+      kebijakan masing-masing penyedia.
     </p>
 
     <h2>7. Pembagian Informasi</h2>
     <p>
-      PAZZELCODE tidak menjual atau menyewakan informasi pribadi pengguna.
-      Informasi yang diperlukan untuk fitur online dikirimkan kepada
-      layanan pihak ketiga sebagaimana dijelaskan dalam kebijakan ini.
-      Penyedia layanan tersebut dapat memproses data teknis permintaan
-      sesuai kebijakan privasi masing-masing.
+      PAZZELCODE tidak menjual atau menyewakan informasi pribadi
+      pengguna.
     </p>
-
-    <h2>8. Privasi Anak</h2>
     <p>
-      Aplikasi tidak menyediakan pendaftaran akun atau fitur untuk
-      membuat profil pribadi pengguna, dan tidak dirancang untuk
-      mengumpulkan informasi pribadi anak-anak. Orang tua atau wali
-      dapat menghubungi PAZZELCODE apabila memiliki pertanyaan mengenai
-      penggunaan aplikasi.
+      Informasi yang diperlukan untuk menjalankan fitur online
+      dapat dikirimkan kepada penyedia layanan eksternal yang
+      telah dijelaskan dalam kebijakan ini.
     </p>
-
-    <h2>9. Perubahan Kebijakan</h2>
     <p>
-      Kebijakan ini dapat diperbarui apabila terdapat perubahan fitur,
-      izin, layanan pihak ketiga, atau praktik pengelolaan informasi
-      aplikasi. Versi terbaru akan dipublikasikan pada halaman ini
-      beserta tanggal pembaruannya.
+      Penyedia tersebut dapat memproses informasi teknis maupun
+      informasi lokasi sesuai fungsi layanan dan kebijakan
+      privasi masing-masing.
+    </p>
+    <p>
+      PAZZELCODE tidak menggunakan informasi lokasi untuk tujuan
+      periklanan, pemasaran, atau pembuatan profil pengguna.
     </p>
 
-    <h2>10. Hubungi Kami</h2>
+    <h2>8. Keamanan Informasi</h2>
+    <p>
+      PAZZELCODE berupaya menggunakan mekanisme komunikasi dan
+      penyimpanan yang sesuai dengan kebutuhan aplikasi.
+    </p>
+    <p>
+      Permintaan ke layanan eksternal yang disebutkan dalam
+      kebijakan ini menggunakan koneksi HTTPS.
+    </p>
+    <p>
+      Namun, keamanan dan pengelolaan informasi pada infrastruktur
+      penyedia eksternal berada di luar kendali langsung PAZZELCODE.
+    </p>
+
+    <h2>9. Privasi Anak</h2>
+    <p>
+      Dzikir &amp; Doa tidak mewajibkan pembuatan akun atau
+      pengisian identitas pribadi untuk menggunakan fitur utamanya.
+    </p>
+    <p>
+      Aplikasi tidak secara sengaja meminta informasi identitas
+      pribadi anak-anak. Orang tua atau wali dapat menghubungi
+      PAZZELCODE jika memiliki pertanyaan mengenai penggunaan
+      aplikasi dan privasi.
+    </p>
+
+    <h2>10. Perubahan Kebijakan</h2>
+    <p>
+      Kebijakan ini dapat diperbarui apabila terdapat perubahan
+      fitur, izin Android, layanan pihak ketiga, atau praktik
+      pengelolaan informasi aplikasi.
+    </p>
+    <p>
+      Versi terbaru akan dipublikasikan pada halaman kebijakan
+      privasi ini beserta tanggal pembaruannya.
+    </p>
+
+    <h2>11. Hubungi Kami</h2>
     <p>
       Jika memiliki pertanyaan, permintaan, atau masukan mengenai
-      kebijakan privasi ini, silakan hubungi PAZZELCODE melalui:
+      kebijakan privasi ini, silakan menghubungi:
     </p>
     <div class="panel">
       <strong>PAZZELCODE</strong>
@@ -362,7 +567,7 @@
 
   <footer>
     <div class="container">
-      © 2026 PAZZELCODE · Dzikir &amp; Doa
+      © 2027 PAZZELCODE · Dzikir &amp; Doa
       <br>
       <a href="/">Kembali ke website PAZZELCODE</a>
     </div>
